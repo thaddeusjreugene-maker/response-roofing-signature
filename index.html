@@ -30,6 +30,9 @@
 </div></div>
 <div class="card"><p class="lbl">Preview</p><div id="sig"></div></div>
 <div class="card"><button id="copy">Copy signature</button><button class="alt" id="copyhtml">Copy HTML code</button><span id="status"></span></div>
+<div class="card"><p class="lbl">Share with the team</p>
+<p style="font-size:14px;margin:0 0 12px;color:#444" id="sharemsg"></p>
+<button id="share">Share this page</button><button class="alt" id="copymsg">Copy message</button><span id="status2"></span></div>
 <div class="card"><p class="lbl">How to install</p><ol>
  <li><b>Outlook:</b> Settings → Mail → Compose and reply (or File → Options → Mail → Signatures) → new signature → paste.</li>
  <li><b>Apple Mail (Mac):</b> Mail → Settings → Signatures → +, untick “Always match my default message font”, then paste.</li>
@@ -62,5 +65,11 @@ function render(){$("sig").innerHTML=build();}
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",render)); render();
 const say=t=>{$("status").textContent=t;setTimeout(()=>$("status").textContent="",2500)};
 $("copy").onclick=async()=>{const html=build();try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([$("sig").innerText],{type:"text/plain"})})]);say("Copied. Paste it into your signature settings.");}catch(e){const r=document.createRange();r.selectNodeContents($("sig"));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");s.removeAllRanges();say("Copied.");}};
+const PAGE="https://thaddeusjreugene-maker.github.io/response-roofing-signature/";
+const MSG="New company email signature. On a computer, open "+PAGE+", fill in your info, click \"Copy signature\", then paste it in Gmail \u2192 Settings \u2192 See all settings \u2192 Signature and hit Save Changes.";
+$("sharemsg").textContent=MSG;
+const say2=t=>{$("status2").textContent=t;setTimeout(()=>$("status2").textContent="",2500)};
+$("copymsg").onclick=async()=>{try{await navigator.clipboard.writeText(MSG);say2("Message copied.");}catch(e){say2("Couldn't copy. Select the text above instead.");}};
+$("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Response Roofing email signature",text:MSG});}catch(e){}}else{$("copymsg").onclick();}};
 $("copyhtml").onclick=async()=>{await navigator.clipboard.writeText(build());say("HTML copied.");};
 </script></body></html>
